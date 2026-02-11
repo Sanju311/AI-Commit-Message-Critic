@@ -97,10 +97,17 @@ async function runWrite(): Promise<void> {
   console.log(formatSuggestedCommit(suggested));
 
   const answer = await prompt(
-    "Press Enter to accept, or type your own message:\n> "
+    'Press Enter to accept, type your own message, or "q" to cancel:\n> '
   );
 
-  const finalMessage = answer.trim().length > 0 ? answer.trim() : suggested;
+  const trimmed = answer.trim();
+
+  if (trimmed.toLowerCase() === "q" || trimmed.toLowerCase() === "cancel") {
+    console.log("\n❌ Commit cancelled.");
+    return;
+  }
+
+  const finalMessage = trimmed.length > 0 ? trimmed : suggested;
 
   commitWithMessage(finalMessage);
   console.log("\n✅ Commit created successfully!");
